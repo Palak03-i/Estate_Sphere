@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@media print {
+  /* Hide navigation, screen-only buttons, and interactive controls */
+  nav,
+  header,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  /* Reset page background and text for paper/PDF output */
+  html,
+  body,
+  #root,
+  main {
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: auto !important;
+    width: 100% !important;
+  }
+
+  /* Prevent sections from splitting across page breaks */
+  .print-avoid-break {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  @page {
+    size: portrait;
+    margin: 12mm 12mm 12mm 12mm;
+  }
+}
